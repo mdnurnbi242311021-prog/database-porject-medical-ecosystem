@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Ecosystem — Connected Healthcare Platform for Bangladesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #040814;
+      --bg-surface: #0a1329;
+      --bg-card: #0f1c3d;
+      --primary: #0284c7;
+      --primary-glow: #38bdf8;
+      --accent-green: #10b981;
+      --accent-purple: #8b5cf6;
+      --accent-rose: #f43f5e;
+      --accent-amber: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-glow: rgba(56, 189, 248, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      background: #030712 radial-gradient(circle at 50% 15%, #0c1e40 0%, #030712 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* Fixed Action Control Bar */
+    .action-bar {
+      position: fixed;
+      top: 14px;
+      right: 24px;
+      z-index: 1000;
+      display: flex;
+      gap: 12px;
+      background: rgba(10, 19, 41, 0.92);
+      backdrop-filter: blur(14px);
+      padding: 8px 18px;
+      border-radius: 9999px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+      border: 1.5px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: white;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 9999px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(2, 132, 199, 0.45);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(56, 189, 248, 0.7);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #cbd5e1;
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.12);
+      color: white;
+    }
+
+    /* Main Poster Canvas */
+    .poster-canvas {
+      width: 1680px;
+      max-width: 98vw;
+      background: #081022 linear-gradient(180deg, rgba(13, 27, 56, 0.85) 0%, rgba(5, 11, 24, 0.98) 100%);
+      border-radius: 30px;
+      border: 2px solid var(--border-glow);
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.85), 0 0 60px rgba(2, 132, 199, 0.2);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* TOP HEADER */
+    .poster-header {
+      padding: 26px 48px 20px;
+      background: linear-gradient(135deg, rgba(10, 18, 38, 0.98), rgba(4, 15, 34, 0.98));
+      border-bottom: 2px solid rgba(56, 189, 248, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+    }
+
+    .poster-header::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 6%;
+      width: 88%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #38bdf8, #10b981, #8b5cf6, #f43f5e, #f59e0b, transparent);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand-icon {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, #0284c7 0%, #10b981 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      box-shadow: 0 0 35px rgba(16, 185, 129, 0.55), inset 0 2px 5px rgba(255,255,255,0.4);
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+
+    .project-titles h1 {
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.05;
+      background: linear-gradient(90deg, #ffffff 20%, #7dd3fc 60%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .project-titles h2 {
+      font-size: 19px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-top: 3px;
+    }
+
+    .tagline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      padding: 8px 24px;
+      border-radius: 999px;
+      color: #38bdf8;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.25);
+    }
+
+    .header-right-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .hackathon-pill {
+      background: linear-gradient(90deg, #ec4899, #8b5cf6);
+      color: white;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 6px 18px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 18px rgba(236, 72, 153, 0.45);
+    }
+
+    .team-text {
+      font-size: 13px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    /* POSTER BODY CONTENT */
+    .poster-content {
+      padding: 24px 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* SECTION NUMBERING & TITLE HEADERS */
+    .section-header-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .section-badge-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: white;
+      padding: 4px 14px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .section-main-heading {
+      font-size: 21px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-tagline-hint {
+      font-size: 12.5px;
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    /* 🌟 SECTION 1: THE ORBITAL ECOSYSTEM (CENTRAL VISUAL PIECE) */
+    .ecosystem-visual-section {
+      background: linear-gradient(180deg, rgba(14, 24, 48, 0.92) 0%, rgba(8, 15, 32, 0.98) 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.3);
+      border-radius: 24px;
+      padding: 22px 28px;
+      position: relative;
+      box-shadow: inset 0 0 50px rgba(2, 132, 199, 0.12);
+    }
+
+    .orbital-container {
+      position: relative;
+      width: 100%;
+      height: 650px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0;
+    }
+
+    /* Orbiting Circular Rings */
+    .orbital-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(56, 189, 248, 0.25);
+      pointer-events: none;
+    }
+
+    .ring-1 {
+      width: 530px;
+      height: 530px;
+      animation: spinClockwise 120s linear infinite;
+    }
+
+    .ring-2 {
+      width: 860px;
+      height: 600px;
+      border-color: rgba(139, 92, 246, 0.2);
+    }
+
+    @keyframes spinClockwise {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .svg-flow-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Mini UI Window Mockup Styling */
+    .mockup-window {
+      background: #0d172c;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-top: 8px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+    }
+
+    .window-header {
+      background: #081020;
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 4px;
+    }
+    .w-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
+
+    .window-title-text {
+      font-size: 9.5px;
+      color: #94a3b8;
+      font-family: 'JetBrains Mono', monospace;
+      margin-left: 4px;
+    }
+
+    .mockup-content {
+      padding: 8px;
+    }
+
+    /* CENTER NODE: PATIENT PORTAL */
+    .patient-core-hub {
+      position: absolute;
+      z-index: 15;
+      width: 335px;
+      background: linear-gradient(135deg, #0284c7 0%, #0a1733 60%, #0369a1 100%);
+      border: 3px solid #38bdf8;
+      border-radius: 24px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 0 50px rgba(56, 189, 248, 0.45), inset 0 2px 12px rgba(255,255,255,0.25);
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 40px rgba(56, 189, 248, 0.4); }
+      50% { box-shadow: 0 0 70px rgba(16, 185, 129, 0.65); }
+    }
+
+    .core-avatar {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, #38bdf8, #10b981);
+      border-radius: 50%;
+      margin: 0 auto 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      border: 2.5px solid rgba(255,255,255,0.9);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    .core-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: -0.3px;
+    }
+
+    .core-id-pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.25);
+      border: 1px solid #10b981;
+      color: #6ee7b7;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin: 4px 0 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Patient Card Simulated View */
+    .patient-id-card-view {
+      background: rgba(5, 15, 35, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: left;
+      margin-top: 6px;
+    }
+
+    .card-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .patient-avatar-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .p-avatar {
+      width: 26px;
+      height: 26px;
+      background: #0284c7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .p-name-block h6 {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .p-name-block span {
+      font-size: 9px;
+      color: #94a3b8;
+    }
+
+    .qr-mini {
+      width: 28px;
+      height: 28px;
+      background: white;
+      border-radius: 4px;
+      padding: 2px;
+    }
+
+    .vitals-grid-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .v-pill {
+      background: rgba(255,255,255,0.06);
+      border-radius: 6px;
+      padding: 3px;
+    }
+    .v-pill .val {
+      font-size: 10px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+    .v-pill .lbl {
+      font-size: 8px;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+
+    /* SATELLITE ORBITING PORTAL CARDS */
+    .portal-node {
+      position: absolute;
+      z-index: 10;
+      width: 325px;
+      background: rgba(11, 20, 42, 0.95);
+      border-radius: 18px;
+      padding: 12px 14px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .portal-node:hover {
+      transform: scale(1.05);
+      z-index: 25;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.8);
+    }
+
+    /* Fixed Positions */
+    .node-doctor {
+      top: 5px;
+      left: 50px;
+      border-color: #38bdf8;
+      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.3);
+    }
+
+    .node-diagnostic {
+      top: 5px;
+      right: 50px;
+      border-color: #10b981;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+    }
+
+    .node-pharmacy {
+      top: 235px;
+      right: 15px;
+      border-color: #f59e0b;
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+    }
+
+    .node-hospital {
+      bottom: 5px;
+      right: 70px;
+      border-color: #06b6d4;
+      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+    }
+
+    .node-blood {
+      bottom: 5px;
+      left: 70px;
+      border-color: #f43f5e;
+      box-shadow: 0 10px 30px rgba(244, 63, 94, 0.3);
+    }
+
+    .node-ai {
+      top: 235px;
+      left: 15px;
+      border-color: #a855f7;
+      box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+      background: linear-gradient(135deg, rgba(28, 14, 55, 0.95), rgba(11, 20, 42, 0.95));
+    }
+
+    .node-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .node-icon-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .step-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: auto;
+      letter-spacing: 0.5px;
+    }
+
+    .node-title-box h4 {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .node-title-box span {
+      font-size: 10px;
+      color: #94a3b8;
+    }
+
+    .node-body-text {
+      font-size: 11px;
+      color: #cbd5e1;
+      line-height: 1.35;
+      margin-top: 4px;
+    }
+
+    .ui-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      padding: 3px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.08);
+    }
+    .ui-item-row:last-child {
+      border-bottom: none;
+    }
+    .badge-status {
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .bg-green { background: rgba(16,185,129,0.2); color: #34d399; }
+    .bg-blue { background: rgba(56,189,248,0.2); color: #38bdf8; }
+    .bg-amber { background: rgba(245,158,11,0.2); color: #fbbf24; }
+    .bg-purple { background: rgba(168,85,247,0.2); color: #c084fc; }
+    .bg-rose { background: rgba(244,63,94,0.2); color: #fda4af; }
+
+    /* 📋 SECTION 2: 5-STEP LIFECYCLE TIMELINE */
+    .workflow-timeline-section {
+      background: #0a1329;
+      border: 1.5px solid rgba(56, 189, 248, 0.25);
+      border-radius: 20px;
+      padding: 18px 24px;
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .step-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .step-card:hover {
+      background: rgba(56, 189, 248, 0.08);
+      border-color: #38bdf8;
+    }
+
+    .step-num-badge {
+      width: 24px;
+      height: 24px;
+      background: #0284c7;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .step-card h5 {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .step-card p {
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.35;
+    }
+
+    /* 🛡️ SECTION 3: 3-COLUMN HIGHLIGHTS (PROBLEM, TECH, IMPACT) */
+    .bottom-columns-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1fr;
+      gap: 18px;
+    }
+
+    .card-box {
+      background: #0a1329;
+      border: 1.5px solid rgba(56, 189, 248, 0.22);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .card-box-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .card-box-header h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .problem-pill {
+      background: rgba(239, 68, 68, 0.12);
+      border-left: 3px solid #ef4444;
+      padding: 7px 10px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 6px;
+    }
+
+    .problem-pill h6 {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fca5a5;
+    }
+
+    .problem-pill p {
+      font-size: 10.5px;
+      color: #fecaca;
+      margin-top: 1px;
+    }
+
+    .tech-pill-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .t-tag {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .impact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+
+    .impact-row span {
+      color: #34d399;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .impact-row p {
+      font-size: 11px;
+      color: #d1fae5;
+      line-height: 1.35;
+    }
+
+    /* FOOTER */
+    .poster-footer {
+      background: #040916;
+      padding: 14px 38px;
+      border-top: 2px solid rgba(56, 189, 248, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-qr-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qr-box {
+      width: 48px;
+      height: 48px;
+      background: white;
+      border-radius: 6px;
+      padding: 3px;
+    }
+
+    .footer-text h5 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .footer-text p {
+      font-size: 10.5px;
+      color: #94a3b8;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: transparent;
+      }
+      .action-bar {
+        display: none !important;
+      }
+      .poster-canvas {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+      }
+      @page {
+        size: A1 landscape;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Action Buttons -->
+  <div class="action-bar">
+    <button class="btn btn-outline" onclick="window.location.reload()">🔄 Refresh View</button>
+    <button class="btn" onclick="window.print()">🖨️ Print / Save as PDF (A1/A2)</button>
+  </div>
+
+  <div class="poster-canvas">
+    
+    <!-- HEADER -->
+    <header class="poster-header">
+      <div class="brand-group">
+        <div class="brand-icon">🩺</div>
+        <div class="project-titles">
+          <h1>Medical Ecosystem</h1>
+          <h2>A Complete Connected Digital Medical Ecosystem for Bangladesh</h2>
+        </div>
+      </div>
+
+      <div class="tagline-badge">
+        🌐 “One Healthcare ID • One Digital Record • One Complete Medical Ecosystem”
+      </div>
+
+      <div class="header-right-badges">
+        <div class="hackathon-pill">🏆 AI Hackathon 2026</div>
+        <div class="team-text">Track: <strong>AI & Smart Healthcare</strong></div>
+      </div>
+    </header>
+
+    <!-- MAIN BODY -->
+    <main class="poster-content">
+      
+      <!-- 🌟 SECTION 1: ORBITAL ECOSYSTEM INTERACTION VISUAL -->
+      <section class="ecosystem-visual-section">
+        
+        <div class="section-header-box">
+          <div class="section-main-heading">
+            <span class="section-badge-num">Core Architecture</span>
+            <span>Interactive Multi-Portal Connected Ecosystem</span>
+          </div>
+          <div class="section-tagline-hint">
+            💡 All Portals synchronously communicate around the central Patient Unique ID
+          </div>
+        </div>
+
+        <div class="orbital-container">
+          
+          <!-- Background Orbit Rings -->
+          <div class="orbital-ring ring-1"></div>
+          <div class="orbital-ring ring-2"></div>
+
+          <!-- SVG Connecting Vector Lines -->
+          <svg class="svg-flow-layer" viewBox="0 0 1600 650">
+            <defs>
+              <linearGradient id="cyanLine" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0.95"/>
+              </linearGradient>
+              <linearGradient id="purpleLine" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a855f7" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95"/>
+              </linearGradient>
+              <linearGradient id="redLine" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95"/>
+              </linearGradient>
+              <linearGradient id="amberLine" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.95"/>
+              </linearGradient>
+              <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <polygon points="0 0, 6 3, 0 6" fill="#38bdf8" />
+              </marker>
+              <marker id="greenArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <polygon points="0 0, 6 3, 0 6" fill="#10b981" />
+              </marker>
+              <marker id="amberArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                <polygon points="0 0, 6 3, 0 6" fill="#f59e0b" />
+              </marker>
+            </defs>
+
+            <!-- Vector Connecting Paths -->
+            <path d="M 375 140 Q 600 200 680 270" stroke="url(#cyanLine)" stroke-width="2.5" stroke-dasharray="6,4" fill="none" marker-end="url(#arrowhead)"/>
+            <path d="M 925 270 Q 1050 200 1220 140" stroke="url(#cyanLine)" stroke-width="2.5" stroke-dasharray="6,4" fill="none" marker-end="url(#greenArrow)"/>
+            <path d="M 1220 170 Q 1080 280 925 310" stroke="#10b981" stroke-width="2.5" stroke-dasharray="4,4" fill="none" marker-end="url(#greenArrow)"/>
+            <path d="M 925 340 Q 1090 350 1250 330" stroke="url(#amberLine)" stroke-width="2.5" fill="none" marker-end="url(#amberArrow)"/>
+            <path d="M 925 380 Q 1060 470 1200 525" stroke="#06b6d4" stroke-width="2" stroke-dasharray="6,4" fill="none"/>
+            <path d="M 395 525 Q 560 460 680 380" stroke="url(#redLine)" stroke-width="2" stroke-dasharray="6,4" fill="none"/>
+            <path d="M 340 330 Q 520 330 680 330" stroke="url(#purpleLine)" stroke-width="2.5" fill="none" marker-end="url(#arrowhead)"/>
+          </svg>
+
+          <!-- 🌟 CENTER HUB: PATIENT PORTAL -->
+          <div class="patient-core-hub">
+            <div class="core-avatar">👤</div>
+            <h3 class="core-title">Patient Portal</h3>
+            <div class="core-id-pill">ID: BD-HEALTH-88019-92</div>
+            
+            <!-- Patient Health Profile UI View -->
+            <div class="patient-id-card-view">
+              <div class="card-row-top">
+                <div class="patient-avatar-mini">
+                  <div class="p-avatar">🧑</div>
+                  <div class="p-name-block">
+                    <h6>Rahim Ahmed (34y)</h6>
+                    <span>Blood: O+ (Positive)</span>
+                  </div>
+                </div>
+                <div class="qr-mini">
+                  <svg viewBox="0 0 50 50" width="100%" height="100%">
+                    <rect width="50" height="50" fill="white"/>
+                    <rect x="5" y="5" width="16" height="16" fill="#0284c7"/>
+                    <rect x="8" y="8" width="10" height="10" fill="white"/>
+                    <rect x="10" y="10" width="6" height="6" fill="#0284c7"/>
+                    <rect x="29" y="5" width="16" height="16" fill="#0284c7"/>
+                    <rect x="5" y="29" width="16" height="16" fill="#0284c7"/>
+                    <rect x="24" y="24" width="8" height="8" fill="#10b981"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Real-time Patient Vitals Mockup -->
+              <div class="vitals-grid-mini">
+                <div class="v-pill">
+                  <div class="val">120/80</div>
+                  <div class="lbl">BP mmHg</div>
+                </div>
+                <div class="v-pill">
+                  <div class="val">74 bpm</div>
+                  <div class="lbl">Pulse</div>
+                </div>
+                <div class="v-pill">
+                  <div class="val">98%</div>
+                  <div class="lbl">SpO2</div>
+                </div>
+              </div>
+
+              <!-- Active Prescriptions and History Feed -->
+              <div style="margin-top: 6px; padding: 4px; background: rgba(0,0,0,0.3); border-radius: 6px; font-size: 9.5px; color: #cbd5e1;">
+                <div style="display:flex; justify-content:space-between;">
+                  <span>📋 Active Rx: <strong>Napa Extra 500mg</strong></span>
+                  <span style="color:#34d399;">Active</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-top:2px;">
+                  <span>🧪 Latest Lab: <strong>CBC & Lipid Profile</strong></span>
+                  <span style="color:#38bdf8;">Synced ✓</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- 👨‍⚕️ SATELLITE 1: DOCTOR PORTAL (Top-Left) -->
+          <div class="portal-node node-doctor">
+            <div class="node-header">
+              <div class="node-icon-badge" style="background:#0284c7; color:white;">👨‍⚕️</div>
+              <div class="node-title-box">
+                <h4>Doctor Portal</h4>
+                <span>Clinical Consultation & Rx</span>
+              </div>
+              <span class="step-tag" style="background:#0284c7; color:white;">Step 1</span>
+            </div>
+            
+            <div class="mockup-window">
+              <div class="window-header">
+                <div class="window-dots"><div class="w-dot dot-red"></div><div class="w-dot dot-yellow"></div><div class="w-dot dot-green"></div></div>
+                <span class="window-title-text">Dr. Console / E-Prescription</span>
+              </div>
+              <div class="mockup-content">
+                <div class="ui-item-row">
+                  <span>🆔 Patient Lookup:</span>
+                  <strong style="color:#38bdf8;">BD-HEALTH-88019-92</strong>
+                </div>
+                <div class="ui-item-row">
+                  <span>📜 Prev. Disease:</span>
+                  <span style="color:#cbd5e1;">Hypertension, Asthma</span>
+                </div>
+                <div class="ui-item-row">
+                  <span>💊 Prescribe:</span>
+                  <span style="color:#fff;">Tab. Montene 10mg (1+0+1)</span>
+                </div>
+                <div class="ui-item-row">
+                  <span>🧪 Advise Test:</span>
+                  <span class="badge-status bg-blue">Chest X-Ray Digital</span>
+                </div>
+              </div>
+            </div>
+            <p class="node-body-text">
+              ইউনিক আইডি দিয়ে রোগীর পূর্ববর্তী হিস্ট্রি পর্যবেক্ষণ এবং ডিজিটাল প্রেসক্রিপশন ও ল্যাব টেস্ট অ্যাডভাইস প্রদান।
+            </p>
+          </div>
+
+          <!-- 🧪 SATELLITE 2: DIAGNOSTIC CENTER (Top-Right) -->
+          <div class="portal-node node-diagnostic">
+            <div class="node-header">
+              <div class="node-icon-badge" style="background:#10b981; color:white;">🧪</div>
+              <div class="node-title-box">
+                <h4>Diagnostic Center</h4>
+                <span>Direct Lab Cloud Sync</span>
+              </div>
+              <span class="step-tag" style="background:#10b981; color:white;">Step 2</span>
+            </div>
+
+            <div class="mockup-window">
+              <div class="window-header">
+                <div class="window-dots"><div class="w-dot dot-red"></div><div class="w-dot dot-yellow"></div><div class="w-dot dot-green"></div></div>
+                <span class="window-title-text">Diagnostic Lab / Cloud Upload</span>
+              </div>
+              <div class="mockup-content">
+                <div class="ui-item-row">
+                  <span>📥 Test Queue:</span>
+                  <strong style="color:#34d399;">Chest X-Ray Digital</strong>
+                </div>
+                <div class="ui-item-row">
+                  <span>👨‍⚕️ Ordered by:</span>
+                  <span style="color:#cbd5e1;">Dr. K. Zaman (Cardiology)</span>
+                </div>
+                <div class="ui-item-row">
+                  <span>📊 Report File:</span>
+                  <span style="color:#38bdf8;">XRay_88019_Report.pdf</span>
+                </div>
+                <div class="ui-item-row">
+                  <span>☁️ Cloud Sync:</span>
+                  <span class="badge-status bg-green">Direct Uploaded ✓</span>
+                </div>
+              </div>
+            </div>
+            <p class="node-body-text">
+              ডাক্তারের টেস্ট রিকোয়েস্ট স্বয়ংক্রিয়ভাবে পৌঁছায় এবং রিপোর্ট সম্পন্ন হওয়ামাত্রই রোগীর ডিজিটাল প্রোফাইলে লাইভ যুক্ত হয়।
+            </p>
+          </div>
+
+          <!-- 💊 SATELLITE 3: PHARMACY PORTAL (Middle-Right) -->
+          <div class="portal-node node-pharmacy">
+            <div class="node-header">
+              <div class="node-icon-badge" style="background:#f59e0b; color:white;">💊</div>
+              <div class="node-title-box">
+                <h4>Pharmacy Portal</h4>
+                <span>Rx Verification & Dispense</span>
+              </div>
+              <span class="step-tag" style="background:#f59e0b; color:white;">Step 3</span>
+            </div>
+
+            <div class="mockup-window">
+              <div class="window-header">
+                <div class="window-dots"><div class="w-dot dot-red"></div><div class="w-dot dot-yellow"></div><div class="w-dot dot-green"></div></div>
+                <span class="window-title-text">Pharmacy POS / Rx Scanner</span>
+              </div>
+              <div class="mockup-content">
+                <div class="ui-item-row">
+                  <span>🔍 Rx Verification:</span>
+                  <span class="badge-status bg-green">Verified Authentic ✓</span>
+                </div>
+                <div class="ui-item-row">
+                  <span>💊 Dispense List:</span>
+                  <span style="color:#fff;">Montene 10mg (14 Tabs)</span>
+                </div>
+                <div class="ui-item-row">
+                  <span>🛡️ Counterfeit Check:</span>
+                  <span style="color:#34d399;">Batch #B992 Match</span>
+                </div>
+                <div class="ui-item-row">
+                  <span>📦 Status:</span>
+                  <span class="badge-status bg-amber">Dispensed to Patient</span>
+                </div>
+              </div>
+            </div>
+            <p class="node-body-text">
+              অনুমোদিত ডিজিটাল প্রেসক্রিপশন কিউআর কোড দিয়ে যাচাই করে নির্ভুল ও আসল ওষুধ সরবরাহ নিশ্চিত করে।
+            </p>
+          </div>
+
+          <!-- 🏥 SATELLITE 4: HOSPITAL PORTAL (Bottom-Right) -->
+          <div class="portal-node node-hospital">
+            <div class="node-header">
+              <div class="node-icon-badge" style="background:#06b6d4; color:white;">🏥</div>
+              <div class="node-title-box">
+                <h4>Hospital Portal</h4>
+                <span>Admission & Bed Records</span>
+              </div>
+              <span class="step-tag" style="background:#06b6d4; color:white;">Step 4</span>
+            </div>
+
+            <div class="mockup-window">
+              <div class="window-header">
+                <div class="window-dots"><div class="w-dot dot-red"></div><div class="w-dot dot-yellow"></div><div class="w-dot dot-green"></div></div>
+                <span class="window-title-text">Hospital ERP / Inpatient</span>
+              </div>
+              <div class="mockup-content">
+                <div class="ui-item-row">
+                  <span>🛏️ Bed Status:</span>
+                  <span style="color:#38bdf8;">Cabin #402 (Occupied)</span>
+                </div>
+                <div class="ui-item-row">
+                  <span>🏥 Admission Date:</span>
+                  <span style="color:#cbd5e1;">05-Sept-2026, 11:30 AM</span>
+                </div>
+                <div class="ui-item-row">
+                  <span>🩺 Attending Doctor:</span>
+                  <span style="color:#fff;">Dr. Fahim Chowdhury</span>
+                </div>
+                <div class="ui-item-row">
+                  <span>📑 History Sync:</span>
+                  <span class="badge-status bg-blue">Synchronized ✓</span>
+                </div>
+              </div>
+            </div>
+            <p class="node-body-text">
+              হাসপাতালে ভর্তি, কেবিন/বেড ট্র্যাকিং ও চিকিৎসার তথ্য রোগীর সেন্ট্রাল হেলথ রেকর্ডের সাথে সার্বক্ষণিক সিঙ্ক থাকে।
+            </p>
+          </div>
+
+          <!-- 🩸 SATELLITE 5: BLOOD DONATION NETWORK (Bottom-Left) -->
+          <div class="portal-node node-blood">
+            <div class="node-header">
+              <div class="node-icon-badge" style="background:#f43f5e; color:white;">🩸</div>
+              <div class="node-title-box">
+                <h4>Smart Blood Network</h4>
+                <span>Geo Emergency Match</span>
+              </div>
+              <span class="step-tag" style="background:#f43f5e; color:white;">Step 5</span>
+            </div>
+
+            <div class="mockup-window">
+              <div class="window-header">
+                <div class="window-dots"><div class="w-dot dot-red"></div><div class="w-dot dot-yellow"></div><div class="w-dot dot-green"></div></div>
+                <span class="window-title-text">Blood Radar / Live Matching</span>
+              </div>
+              <div class="mockup-content">
+                <div class="ui-item-row">
+                  <span>🚨 Emergency Need:</span>
+                  <strong style="color:#f43f5e;">2 Bags O+ (Positive)</strong>
+                </div>
+                <div class="ui-item-row">
+                  <span>📍 Target Location:</span>
+                  <span style="color:#cbd5e1;">Dhaka Medical (1.2 km)</span>
+                </div>
+                <div class="ui-item-row">
+                  <span>👥 Donors Found:</span>
+                  <span class="badge-status bg-rose">4 Available Nearby</span>
+                </div>
+                <div class="ui-item-row">
+                  <span>📲 Auto Broadcast:</span>
+                  <span class="badge-status bg-green">Alert Sent Live ✓</span>
+                </div>
+              </div>
+            </div>
+            <p class="node-body-text">
+              রক্তের গ্রুপ ও রোগীর লোকেশন অনুযায়ী নিকটস্থ ভলান্টিয়ার ডোনারদের কাছে তাৎক্ষণিক স্বয়ংক্রিয় জরুরি অ্যালার্ট পৌঁছে যায়।
+            </p>
+          </div>
+
+          <!-- 🤖 SATELLITE 6: AI CLINICAL VISION (Middle-Left) -->
+          <div class="node-ai portal-node">
+            <div class="node-header">
+              <div class="node-icon-badge" style="background:#8b5cf6; color:white;">🤖</div>
+              <div class="node-title-box">
+                <h4>AI Healthcare Assistant</h4>
+                <span>Multimodal Vision & Triage</span>
+              </div>
+              <span class="step-tag" style="background:#8b5cf6; color:white;">AI Vision</span>
+            </div>
+
+            <div class="mockup-window">
+              <div class="window-header">
+                <div class="window-dots"><div class="w-dot dot-red"></div><div class="w-dot dot-yellow"></div><div class="w-dot dot-green"></div></div>
+                <span class="window-title-text">AI Scanner / Multimodal Vision</span>
+              </div>
+              <div class="mockup-content">
+                <div class="ui-item-row">
+                  <span>📷 Image Scan:</span>
+                  <strong style="color:#c084fc;">Napa Extra Strip</strong>
+                </div>
+                <div class="ui-item-row">
+                  <span>🧠 AI Recognition:</span>
+                  <span style="color:#34d399;">Paracetamol + Caffeine</span>
+                </div>
+                <div class="ui-item-row">
+                  <span>⚠️ Usage & Caution:</span>
+                  <span style="color:#cbd5e1;">For Fever & Pain • Max 3/day</span>
+                </div>
+                <div class="ui-item-row">
+                  <span>🩹 First-Aid Triage:</span>
+                  <span class="badge-status bg-purple">Wound Guidance Ready</span>
+                </div>
+              </div>
+            </div>
+            <p class="node-body-text">
+              ওষুধের ছবি স্ক্যান করে খাবার নিয়ম ও সতর্কতা জানা এবং আঘাত বা ক্ষতের প্রাথমিক অবস্থা দেখে ফার্স্ট-এইড গাইডলাইন প্রদান।
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 📋 SECTION 2: 5-STEP PATIENT JOURNEY FLOW -->
+      <section class="workflow-timeline-section">
+        <div class="section-header-box" style="margin-bottom: 4px;">
+          <div class="section-main-heading" style="font-size: 17px;">
+            <span class="section-badge-num">Lifecycle</span>
+            <span>The End-to-End Seamless Patient Flow (কিভাবে একটার পর একটা কাজ করে)</span>
+          </div>
+        </div>
+        <div class="timeline-grid">
+          
+          <div class="step-card">
+            <div class="step-num-badge">1</div>
+            <h5>Unique ID Generated</h5>
+            <p>রোগী রেজিস্ট্রেশন করলে একটি ইউনিক হেলথ আইডি ও ডিজিটাল QR প্রোফাইল তৈরি হয়।</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num-badge" style="background:#0284c7;">2</div>
+            <h5>Doctor Visit & Digital Rx</h5>
+            <p>ডাক্তার আইডি স্ক্যান করে ইতিহাস দেখেন এবং এক ক্লিকে ডিজিটাল প্রেসক্রিপশন ও টেস্ট দেন।</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num-badge" style="background:#10b981;">3</div>
+            <h5>Direct Lab Auto-Upload</h5>
+            <p>ডায়াগনস্টিক সেন্টারে টেস্ট সম্পন্ন হলে তা রোগীর প্রোফাইলে লাইভ যুক্ত হয়ে যায়।</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num-badge" style="background:#f59e0b;">4</div>
+            <h5>Pharmacy Dispensing</h5>
+            <p>ফার্মেসি ডিজিটাল প্রেসক্রিপশন ভেরিফাই করে সঠিক ডোজের ওষুধ ডেলিভারি দেয়।</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-num-badge" style="background:#8b5cf6;">5</div>
+            <h5>AI Triage & Blood Match</h5>
+            <p>জরুরি মুহূর্তে রক্তের ডোনার ম্যাচিং এবং AI দিয়ে ওষুধের ছবি ও ফার্স্ট-এইড সহায়তা।</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 🛡️ SECTION 3: THREE PILLARS (PROBLEM, TECH, IMPACT) -->
+      <section class="bottom-columns-grid">
+        
+        <!-- Column 1: Problems Solved -->
+        <div class="card-box">
+          <div class="card-box-header">
+            <h4>⚠️ Problems Solved in BD</h4>
+          </div>
+          <div class="problem-pill">
+            <h6>হারিয়ে যাওয়া প্রেসক্রিপশন ও রিপোর্ট</h6>
+            <p>কাগজের ফাইল বহন ও জরুরি সময়ে পুরনো রিপোর্ট হারানোর চিরতরে অবসান।</p>
+          </div>
+          <div class="problem-pill">
+            <h6>অপ্রয়োজনীয় ডুপ্লিকেট টেস্টের খরচ</h6>
+            <p>রিপোর্ট ক্লাউডে থাকায় বারবার একই টেস্ট করিয়ে টাকা অপচয় রোধ হয়।</p>
+          </div>
+          <div class="problem-pill">
+            <h6>জরুরি রক্তের সংকট</h6>
+            <p>ম্যানুয়াল খোঁজাখুঁজির বদলে অ্যালগরিদম ভিত্তিক দ্রুত ডোনার লোকেশন ম্যাচিং।</p>
+          </div>
+        </div>
+
+        <!-- Column 2: Tech Stack & Security -->
+        <div class="card-box">
+          <div class="card-box-header">
+            <h4>🛡️ Robust Architecture & Security</h4>
+          </div>
+          <p style="font-size:11.5px; color:#cbd5e1; line-height: 1.45;">
+            <strong>Role-Based Access Control (RBAC):</strong> রোগী ছাড়া অন্য কোনো পক্ষ অননুমোদিত তথ্য দেখতে পারে না। ডাক্তার, হাসপাতাল, ডায়াগনস্টিক ও ফার্মেসির রয়েছে আলাদা নিরাপদ ডাটা বাউন্ডারি।
+          </p>
+          <div class="tech-pill-container">
+            <span class="t-tag">⚛️ React 18</span>
+            <span class="t-tag">⚡ Vite SPA</span>
+            <span class="t-tag">🗄️ Supabase Cloud DB</span>
+            <span class="t-tag">🤖 Multimodal Vision AI</span>
+            <span class="t-tag">📱 QR Code Identity</span>
+            <span class="t-tag">🔒 End-to-End RLS</span>
+          </div>
+        </div>
+
+        <!-- Column 3: Impact & Scalability -->
+        <div class="card-box">
+          <div class="card-box-header">
+            <h4>🌟 National Impact</h4>
+          </div>
+          <div class="impact-row">
+            <span>✓</span>
+            <p><strong>১০০% পেপারলেস স্বাস্থ্যসেবা:</strong> পরিবেশবান্ধব ও দ্রুততর ডিজিটাল রেকর্ড ম্যানেজমেন্ট।</p>
+          </div>
+          <div class="impact-row">
+            <span>✓</span>
+            <p><strong>সাশ্রয়ী চিকিৎসা:</strong> অপ্রয়োজনীয় ডায়াগনস্টিক টেস্ট ও ভুল ওষুধ সেবনের খরচ সাশ্রয়।</p>
+          </div>
+          <div class="impact-row">
+            <span>✓</span>
+            <p><strong>স্মার্ট বাংলাদেশ রেডি:</strong> জাতীয় স্বাস্থ্য কাঠামোর সাথে সহজে স্কেল করার উপযোগী আর্কিটেকচার।</p>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="poster-footer">
+      <div class="footer-qr-group">
+        <div class="qr-box">
+          <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <rect width="100" height="100" fill="white"/>
+            <rect x="10" y="10" width="25" height="25" fill="#091a3c"/>
+            <rect x="15" y="15" width="15" height="15" fill="white"/>
+            <rect x="18" y="18" width="9" height="9" fill="#091a3c"/>
+            <rect x="65" y="10" width="25" height="25" fill="#091a3c"/>
+            <rect x="70" y="15" width="15" height="15" fill="white"/>
+            <rect x="73" y="18" width="9" height="9" fill="#091a3c"/>
+            <rect x="10" y="65" width="25" height="25" fill="#091a3c"/>
+            <rect x="15" y="70" width="15" height="15" fill="white"/>
+            <rect x="18" y="73" width="9" height="9" fill="#091a3c"/>
+            <rect x="42" y="15" width="16" height="8" fill="#0284c7"/>
+            <rect x="42" y="30" width="8" height="20" fill="#091a3c"/>
+            <rect x="55" y="45" width="20" height="8" fill="#10b981"/>
+            <rect x="45" y="65" width="20" height="15" fill="#091a3c"/>
+            <rect x="75" y="65" width="15" height="20" fill="#0284c7"/>
+          </svg>
+        </div>
+        <div class="footer-text">
+          <h5>Scan for Live System Demo</h5>
+          <p>Experience all 6 connected portals with live AI Vision & Supabase integration</p>
+        </div>
+      </div>
+
+      <div style="text-align: center; color: #94a3b8; font-size: 11.5px;">
+        Designed for <strong>Healthcare AI Hackathon 2026</strong> • Project: <strong>Medical Ecosystem</strong>
+      </div>
+
+      <div class="footer-text" style="text-align: right;">
+        <h5>Medical Ecosystem Bangladesh</h5>
+        <p>Empowering Healthcare with Innovation & AI</p>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>

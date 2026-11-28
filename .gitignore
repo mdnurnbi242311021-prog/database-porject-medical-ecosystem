@@ -1,0 +1,14 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vercel/
+.netlify/
+
+# Environment secrets (NEVER commit .env to GitHub)
+.env
+.env.local
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

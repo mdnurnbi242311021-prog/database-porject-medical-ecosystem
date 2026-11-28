@@ -1,0 +1,26 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Route all /api/* calls to Express + MongoDB Atlas Netlify Function
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# Keep standalone HTML tools directly reachable
+[[redirects]]
+  from = "/er-diagram.html"
+  to = "/er-diagram.html"
+  status = 200
+
+# SPA fallback for React routes
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
